@@ -8,6 +8,11 @@ rm -rf ./tmp_sources
 mkdir -p ./tmp_sources
 
 if [ -d "../src" ]; then
+  if [ ! -d "../src/ros2_iiwa" ] || [ ! -d "../src/ros2_fra2mo" ]; then
+    echo "Error: Missing external dependencies in ../src (ros2_iiwa / ros2_fra2mo)."
+    echo "Run 'vcs import src < dependencies.repos' from the repository root first."
+    exit 1
+  fi
   cp -r ../src/* ./tmp_sources
 else
   echo "Error: Source directory ../src does not exist."
