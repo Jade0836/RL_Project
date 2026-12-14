@@ -1,6 +1,6 @@
-# Cooperative Multi-Robot Radiological Inspection (`rad_check`)
+# Collaborative Multi-Robot Radiological Inspection (`rad_check`)
 
-ROS 2 Humble + Gazebo Fortress simulation of a cooperative multi-robot system for autonomous tunnel inspection, air-sample cartridge handover, and radiological clearance scanning.
+ROS 2 Humble + Gazebo Fortress simulation of a collaborative multi-robot system for autonomous tunnel inspection, air-sample cartridge handover, and radiological clearance scanning.
 
 ![LHC Tunnel Simulation Environment](docs/tunnel_overview.png)
 
