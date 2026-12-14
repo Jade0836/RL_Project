@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fra2mo">
+  <xacro:include filename="$(find rad_check_description)/urdf/fra2mo_base_sim_macro.xacro"/>
+  <xacro:include filename="$(find ros2_fra2mo)/urdf/lidar_gazebo_macro.xacro"/>
+
+  <xacro:fra2mo_base/>
+  <xacro:lidar_gazebo_sensor parent="lidar_link"/>
+
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.025 0.09 0.025"/></geometry>
+      <material name="DarkGrey">
+        <color rgba="0.2 0.2 0.2 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="d435_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.032 0 0.035" rpy="0 0.12 0"/>
+  </joint>
+
+  <link name="camera_optical_frame"/>
+
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-M_PI_2} 0 ${-M_PI_2}"/>
+  </joint>
+
+  <link name="sample_tray_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.15"/>
+      <inertia ixx="2e-4" ixy="0" ixz="0" iyy="2e-4" iyz="0" izz="3e-4"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.035 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.07 0.06 0.012"/></geometry>
+      <material name="TrayGrey"><color rgba="0.25 0.27 0.30 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.11 0.11 0.012"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.11 0.11 0.012"/></geometry>
+      <material name="TrayGrey"><color rgba="0.25 0.27 0.30 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.05 0 0.024" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.11 0.036"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.05 0 0.024" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.11 0.036"/></geometry>
+      <material name="TrayGrey"><color rgba="0.25 0.27 0.30 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.05 0 0.024" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.11 0.036"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.05 0 0.024" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.11 0.036"/></geometry>
+      <material name="TrayGrey"><color rgba="0.25 0.27 0.30 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0.05 0.024" rpy="0 0 0"/>
+      <geometry><box size="0.09 0.01 0.036"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.05 0.024" rpy="0 0 0"/>
+      <geometry><box size="0.09 0.01 0.036"/></geometry>
+      <material name="TrayGrey"><color rgba="0.25 0.27 0.30 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.05 0.024" rpy="0 0 0"/>
+      <geometry><box size="0.09 0.01 0.036"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 -0.05 0.024" rpy="0 0 0"/>
+      <geometry><box size="0.09 0.01 0.036"/></geometry>
+      <material name="TrayGrey"><color rgba="0.25 0.27 0.30 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="sample_tray_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="sample_tray_link"/>
+    <origin xyz="-0.165 0.0 0.020" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="sample_tray_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+  </gazebo>
+
+  <gazebo reference="camera_link">
+    <sensor name="fra2mo_camera" type="camera">
+      <always_on>true</always_on>
+      <update_rate>10.0</update_rate>
+      <visualize>false</visualize>
+      <topic>fra2mo/camera/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.05</near>
+          <far>30.0</far>
+        </clip>
+        <camera_info_topic>fra2mo/camera/camera_info</camera_info_topic>
+      </camera>
+      <ignition_frame_id>camera_optical_frame</ignition_frame_id>
+    </sensor>
+  </gazebo>
+</robot>

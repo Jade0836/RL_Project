@@ -1,0 +1,9 @@
+repositories:
+  ros2_iiwa:
+    type: git
+    url: https://github.com/RoboticsLab2026/ros2_iiwa.git
+    version: main
+  ros2_fra2mo:
+    type: git
+    url: https://github.com/RoboticsLab2026/ros2_fra2mo.git
+    version: main

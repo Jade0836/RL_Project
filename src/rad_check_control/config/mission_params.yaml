@@ -1,0 +1,9 @@
+fra2mo_mission_node:
+  ros__parameters:
+    use_sim_time: true
+    max_retries: 1
+
+kuka_cam_hud:
+  ros__parameters:
+    use_sim_time: true
+    clearance_threshold: 0.10

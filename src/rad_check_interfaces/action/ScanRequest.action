@@ -1,0 +1,12 @@
+bool has_sample
+float32 tray_x
+float32 tray_y
+---
+bool cleared
+float32 peak_dose
+string message
+---
+float32 progress
+string phase
+float32 max_joint_torque
+float32 radiation_rate

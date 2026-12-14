@@ -1,0 +1,14 @@
+build/
+install/
+log/
+src/build/
+src/install/
+src/log/
+src/ros2_fra2mo/
+src/ros2_iiwa/
+src/ros2_kdl_package/
+docker_scripts/tmp_sources/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
