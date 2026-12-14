@@ -16,9 +16,9 @@ This project integrates two heterogeneous robots with a functional dependency:
 
 ## 2. Simulation Setup
 
-- **Custom Gazebo World** (`rad_check_description/worlds/lhc_tunnel.sdf`): enclosed accelerator tunnel with beamline, cooling manifold and magenta leak marker, corridor lane, static cart obstacle, yellow `scan_pad`, `shielded_cask`, red `decon_bay`, airlock gate, and green `clean_zone`. Physics runs at `250 Hz` (`max_step_size = 0.004 s`).
+- **Custom Gazebo World** (`rad_check_description/worlds/lhc_tunnel.sdf`): accelerator tunnel with beamline, cooling manifold and magenta leak marker, corridor lane, cart obstacle, yellow `scan_pad`, `shielded_cask`, red `decon_bay`, gate, and green `clean_zone`. Physics runs at `250 Hz` (`max_step_size = 0.004 s`).
 - **Mobile Robot (`fra2mo_cam.urdf.xacro`)**: FRA2MO base with differential drive plugin, 2D LiDAR (`/lidar`), forward RGB camera (`/fra2mo/camera/image_raw`), and a rear tray holding the dynamic `sample_cartridge` (`0.40 kg`).
-- **Manipulator (`iiwa_rad_tool.config.xacro`)**: KUKA LBR iiwa 7-DOF controlled via `ros2_control` `effort_controllers/JointGroupEffortController` at `250 Hz`, equipped with a custom gripper/probe end-effector, downward eye-in-hand camera (`/kuka/scan_camera/image_raw`), and Ignition `DetachableJoint` (`/kuka/magnet/attach`, `/kuka/magnet/detach`, `/kuka/magnet/state`).
+- **Manipulator (`iiwa_rad_tool.config.xacro`)**: KUKA LBR iiwa 7-DOF controlled via `ros2_control` `effort_controllers/JointGroupEffortController` at `250 Hz`, equipped with a custom gripper/probe end-effector, downward eye-in-hand camera (`/kuka/scan_camera/image_raw`), and a `DetachableJoint` (`/kuka/magnet/attach`, `/kuka/magnet/detach`, `/kuka/magnet/state`).
 - **Manipulator Control (`rad_check_control`)**: KDL operational-space inverse-dynamics torque controller (`KDLController::idCntr`) with damped least-squares Jacobian pseudoinverse, null-space posture regulation, cubic Cartesian trajectory planning, and feedforward gravity compensation (`+0.40 kg`) while carrying the cartridge.
 
 ## 3. System Architecture
@@ -26,9 +26,9 @@ This project integrates two heterogeneous robots with a functional dependency:
 The workspace consists of three ROS 2 packages:
 - `rad_check_interfaces`: defines `action/ScanRequest.action` (goal: `has_sample`, `tray_x`, `tray_y`; result: `cleared`, `peak_dose`, `message`; feedback: `progress`, `phase`, `max_joint_torque`, `radiation_rate`).
 - `rad_check_description`: world SDF, cartridge SDF, robot xacros, controller/frame YAML configs, and `sim.launch.py`.
-- `rad_check_control`: C++ action server & KDL controller (`kuka_scan_server`), Python vision-based mission FSM (`fra2mo_mission_node.py`), camera HUD overlay (`kuka_cam_hud.py`), `mission_params.yaml`, and top-level configurable `mission.launch.py`.
+- `rad_check_control`: C++ action server & KDL controller (`kuka_scan_server`), Python vision-based mission FSM (`fra2mo_mission_node.py`), camera HUD overlay (`kuka_cam_hud.py`), `mission_params.yaml`, and configurable `mission.launch.py`.
 
-At runtime, 12 ROS 2 nodes operate concurrently, coordinated by the `/rad_check/scan` action server (`kuka_scan_server`) and client (`fra2mo_mission_node`):
+At runtime, 12 ROS 2 nodes operate, coordinated by the `/rad_check/scan` action server (`kuka_scan_server`) and client (`fra2mo_mission_node`):
 
 ![ROS 2 Computation Graph](docs/rosgraph.png)
 
@@ -61,7 +61,7 @@ RL_Project/
 ## 5. Build and Run Instructions
 
 ### External Robot Packages
-`rad_check_description` depends on the base course packages `ros2_iiwa` (`iiwa_description`) and `ros2_fra2mo`. Clone them into `src/` before building:
+`rad_check_description` depends on the course packages `ros2_iiwa` (`iiwa_description`) and `ros2_fra2mo`. Clone them into `src/` before building:
 
 ```bash
 git clone https://github.com/Jade0836/RL_Project.git
@@ -75,25 +75,21 @@ git clone https://github.com/RoboticsLab2026/ros2_iiwa.git src/ros2_iiwa
 git clone https://github.com/RoboticsLab2026/ros2_fra2mo.git src/ros2_fra2mo
 ```
 
-### Option A: Docker (Recommended)
+### Option A: Docker
 
-1. Build the Docker image (ROS 2 Humble, Gazebo Fortress, `ros2_control`, KDL, OpenCV):
+1. Build the Docker image:
    ```bash
    cd docker_scripts
    ./docker_build_image.sh
    ```
-2. Start the container with X11 GUI forwarding and mounted workspace:
+2. Start the container:
    ```bash
    ./docker_run_container.sh
-   ```
-3. *(Optional)* Open a second shell inside the running container:
-   ```bash
-   ./docker_connect.sh
    ```
 
 ### Option B: Native ROS 2 Humble + Gazebo Fortress
 
-Ensure ROS 2 Humble, Gazebo Fortress (`ros-humble-ros-gz`, `ros-humble-ign-ros2-control`), `ros2_control`, `liborocos-kdl-dev`, `ros-humble-kdl-parser`, `ros-humble-cv-bridge`, and `python3-opencv` are installed, then build:
+Ensure ROS 2 Humble, Gazebo Fortress, `ros2_control`, `liborocos-kdl-dev`, `ros-humble-kdl-parser`, `ros-humble-cv-bridge`, and `python3-opencv` are installed, then build:
 
 ```bash
 source /opt/ros/humble/setup.bash
